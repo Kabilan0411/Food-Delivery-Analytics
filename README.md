@@ -1,115 +1,105 @@
-# Food Delivery Analytics & Delivery Time Prediction
+# FOOD INTEL — Food Delivery Analytics & Delivery Time Prediction
+
+**Tagline:** Delivery Intelligence & Predictive Analytics
 
 ## Project Overview
 
-An end-to-end Data Science and Machine Learning project designed to analyze food delivery operations, identify factors associated with delivery delays, and predict delivery time using regression models.
+An end-to-end Data Science, Machine Learning, and Business Intelligence platform designed to analyze food delivery operations, diagnose delay drivers, benchmark regression models, and deliver live delivery time predictions through a Luxury Ocean Streamlit interface.
 
-## Project Objectives
+## Dashboard Modules
 
-- Analyze food delivery patterns and peak ordering hours.
-- Identify factors associated with delivery delays.
-- Analyze traffic, weather, distance, vehicle conditions, and festival demand.
-- Develop and compare Machine Learning regression models.
-- Predict food delivery time for unseen orders.
+1. **Overview:** Executive KPI cards (Total Orders, Average Delivery Time, Peak Ordering Hour, Total Predicted Orders, Average Rating, Average Valid Distance), hourly order trends, delivery time distribution, food category breakdown, traffic/festival impact, and data-verified insights.
+2. **Order Analytics:** Interactive date range, city tier, order category, and festival filters driving category, hourly, daily, monthly, weekday vs weekend, festival, and city-wise visualizations.
+3. **Delivery Analytics:** Traffic density, weather, straight-line Haversine distance, vehicle type, vehicle condition, batched deliveries, festival impact, distribution, and numerical feature correlation heatmap.
+4. **Delivery Person Analytics:** Courier age and rating distributions, age-group speed comparison, rating bands, vehicle fleet cross-analysis, and multiple-delivery efficiency insights.
+5. **Model Performance:** Validation comparison across Linear Regression, Random Forest Regression, and Gradient Boosting Regression (`MAE`, `MSE`, `RMSE`, `R²`), 3-fold `RandomizedSearchCV` tuning results, and Random Forest feature importance extracted from the persisted pipeline.
+6. **Delivery Time Prediction:** Live prediction form connected directly to `models/delivery_time_model.pkl` with direct-km or geographical coordinate (Haversine) distance input, automatic temporal feature extraction, validation, and reset controls.
+7. **Prediction Reports:** Interactive search, filtering, distribution charts, and CSV download for all 11,399 test-set predictions in `reports/delivery_predictions.csv`.
+8. **About Project:** Architecture, dataset documentation, workflow, limitations, future roadmap, and developer portfolio.
 
-## Dataset
+## Dataset Summary
 
-- Training records: 45,593
-- Test records: 11,399
-- Selected input features: 16
-- Target variable: Delivery Time (Minutes)
+- Training records (`data/train.csv`): 45,593 (Feb 11, 2022 – Apr 6, 2022)
+- Test records (`data/test.csv`): 11,399
+- Selected model features: 16 (9 numerical, 7 categorical)
+- Target variable: `Time_taken(min)` (mean: 26.29 minutes)
 
-## Technologies Used
+## Model Evaluation Summary (Validation Split)
 
-- Python
-- Pandas
-- NumPy
-- Matplotlib
-- Seaborn
-- Scikit-learn
-- Jupyter Notebook
-- VS Code
-- Joblib
+| Model | MAE (min) | MSE | RMSE (min) | R² Score |
+| :--- | ---: | ---: | ---: | ---: |
+| **Random Forest (Selected)** | **3.1816** | **15.8785** | **3.9848** | **0.8189** |
+| Gradient Boosting | 3.2709 | 16.8086 | 4.0998 | 0.8083 |
+| Linear Regression | 4.7919 | 36.3418 | 6.0284 | 0.5855 |
 
-## Project Workflow
+> Note: Validation metrics evaluate held-out rows from `train.csv` and do not represent an independent test-set evaluation because `test.csv` has no ground-truth target labels.
 
-1. Data Collection
-2. Data Understanding
-3. Data Cleaning
-4. Feature Engineering
-5. Exploratory Data Analysis
-6. Outlier Detection and Treatment
-7. Feature Selection
-8. Data Preprocessing
-9. Machine Learning Model Development
-10. Model Evaluation and Comparison
-11. Hyperparameter Tuning
-12. Final Prediction and Model Saving
+## Local Setup & Running the Dashboard
 
-## Machine Learning Models
+Because `data/`, `models/`, and `reports/` are excluded in `.gitignore`, ensure the following local files are present in your workspace before launching:
 
-- Linear Regression
-- Random Forest Regression
-- Gradient Boosting Regression
+- `data/train.csv`
+- `data/test.csv`
+- `models/delivery_time_model.pkl`
+- `reports/model_comparison.csv`
+- `reports/final_model_performance.csv`
+- `reports/delivery_predictions.csv`
 
-## Key Business Insights
+If you need to regenerate the model or reports, open and run `notebook/01_data_exploration.ipynb`.
 
-- Average delivery time was 26.29 minutes.
-- Peak ordering hour was 9 PM, with 4,686 orders.
-- Average delivery time during traffic jams was 31.18 minutes, compared with 21.27 minutes during low traffic.
-- Festival orders had an average delivery time of 45.52 minutes, compared with 25.98 minutes on non-festival days.
-- Orders involving multiple deliveries showed higher average delivery times.
-- Unrealistic delivery distances and invalid ratings were handled during model preparation.
+### Install Dependencies
 
-## Model Evaluation
+```bash
+pip install -r requirements.txt
+```
 
-Models were evaluated using:
+### Launch Streamlit Dashboard
 
-- Mean Absolute Error (MAE)
-- Mean Squared Error (MSE)
-- Root Mean Squared Error (RMSE)
-- R² Score
+```bash
+streamlit run app.py
+```
 
-The final model was selected based on validation MAE. Hyperparameter tuning was performed using RandomizedSearchCV with 3-fold cross-validation.
+*(On Windows with multiple Python versions, run with Python 3.12 matching the saved model environment: `py -3.12 -m streamlit run app.py`.)*
 
-Final evaluation results are available in `reports/final_model_performance.csv`.
+## Project Structure
 
-## Business Applications
+```text
+Food Analysis/
+├── .streamlit/
+│   └── config.toml
+├── data/
+│   ├── Sample_Submission.csv
+│   ├── test.csv
+│   └── train.csv
+├── models/
+│   └── delivery_time_model.pkl
+├── notebook/
+│   └── 01_data_exploration.ipynb
+├── reports/
+│   ├── delivery_predictions.csv
+│   ├── final_model_performance.csv
+│   └── model_comparison.csv
+├── src/
+│   ├── __init__.py
+│   ├── data_loader.py
+│   ├── feature_engineering.py
+│   ├── theme.py
+│   ├── ui_components.py
+│   └── pages/
+│       ├── about_project.py
+│       ├── delivery_analytics.py
+│       ├── delivery_person_analytics.py
+│       ├── model_performance.py
+│       ├── order_analytics.py
+│       ├── overview.py
+│       ├── prediction.py
+│       └── prediction_reports.py
+├── app.py
+├── requirements.txt
+└── README.md
+```
 
-- Estimated delivery time prediction
-- Delivery resource planning
-- Peak-hour demand analysis
-- Delivery delay analysis
-- Operational decision support
+## Developer
 
-## How to Run
-
-Install the required dependencies:
-
-`pip install -r requirements.txt`
-
-Open and execute the Jupyter Notebook:
-
-`notebooks/01_data_exploration.ipynb`
-
-The dataset must be placed inside the data directory before execution.
-
-## Project Limitations
-
-- Calculated distance represents straight-line distance rather than actual road distance.
-- Some geographical coordinates contain unrealistic values.
-- Validation performance does not represent an independent test score.
-- Predictions depend on the availability of input features at prediction time.
-
-## Future Improvements
-
-- Real-time traffic integration
-- Road distance calculation
-- Additional model optimization
-- Time-based model validation
-
-## Author
-
-M Kabilan
-
-Computer Science and Engineering Graduate | Aspiring Data Scientist
+**M Kabilan**
+GitHub: https://github.com/Kabilan0411/Food-Delivery-Analytics

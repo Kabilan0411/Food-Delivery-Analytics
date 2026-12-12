@@ -97,6 +97,7 @@ def prepare_features(data):
     numeric_columns = [
         "Delivery_person_Age",
         "Delivery_person_Ratings",
+        "Vehicle_condition",
         "multiple_deliveries"
     ]
 
